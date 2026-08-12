@@ -1,0 +1,41 @@
+# Dependencies
+frontend/node_modules/
+backend/vendor/
+ai-service/venv/
+ai-service/__pycache__/
+**/__pycache__/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Laravel
+backend/storage/*.key
+backend/storage/app/*
+backend/storage/framework/*
+backend/storage/logs/*
+backend/bootstrap/cache/*
+
+# Laravel database
+backend/database/*.sqlite
+backend/database/*.sqlite-journal
+
+# Python
+*.pyc
+.pytest_cache/
+
+# Frontend
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
