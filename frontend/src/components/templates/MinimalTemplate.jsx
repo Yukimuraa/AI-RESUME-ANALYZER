@@ -11,11 +11,11 @@ export default function MinimalTemplate({ data, resumeData, isPreview = false })
   const certifications = Array.isArray(d.certifications) ? d.certifications : []
   const languages = Array.isArray(d.languages) ? d.languages : []
 
-  const fullName = `${p.first_name || ''} ${p.last_name || ''}`.trim() || 'Your Name'
+  const fullName = `${p.first_name || ''} ${p.last_name || ''}`.trim() || 'Morgan Taylor'
   const contactParts = [
-    p.email,
+    [p.address, p.city, p.country].filter(Boolean).join(', ') || p.city || '',
     p.phone,
-    [p.address, p.city, p.country].filter(Boolean).join(', '),
+    p.email,
     p.linkedin,
     p.github,
     p.portfolio,
@@ -30,7 +30,10 @@ export default function MinimalTemplate({ data, resumeData, isPreview = false })
         {contactParts.length > 0 && (
           <div className="minimal-contact">
             {contactParts.map((item, idx) => (
-              <span key={idx} className="minimal-contact-tag">{item}</span>
+              <span key={idx} className="minimal-contact-tag">
+                {idx > 0 && <span className="minimal-sep"> • </span>}
+                {item}
+              </span>
             ))}
           </div>
         )}
@@ -54,6 +57,7 @@ export default function MinimalTemplate({ data, resumeData, isPreview = false })
                 <div>
                   <span className="minimal-role">{edu.degree || 'Degree'}</span>
                   <span className="minimal-company"> — {edu.school || 'School'}</span>
+                  {edu.location && <span className="minimal-loc">, {edu.location}</span>}
                 </div>
                 <span className="minimal-date">
                   {edu.start_date || ''} {edu.end_date ? `— ${edu.end_date}` : ''}
@@ -75,7 +79,7 @@ export default function MinimalTemplate({ data, resumeData, isPreview = false })
                 <div>
                   <span className="minimal-role">{exp.job_title || 'Role'}</span>
                   <span className="minimal-company"> @ {exp.company || 'Company'}</span>
-                  {exp.location && <span className="minimal-loc">, {exp.location}</span>}
+                  {exp.location && <span className="minimal-loc"> — {exp.location}</span>}
                 </div>
                 <span className="minimal-date">
                   {exp.start_date || 'Start'} — {exp.currently_working ? 'Present' : exp.end_date || 'End'}
@@ -117,7 +121,7 @@ export default function MinimalTemplate({ data, resumeData, isPreview = false })
                 </span>
                 {proj.project_url && <span className="minimal-date">{proj.project_url}</span>}
               </div>
-              {proj.technologies && <p className="minimal-tech">Tools: {proj.technologies}</p>}
+              {proj.technologies && <p className="minimal-tech">Stack: {proj.technologies}</p>}
               {proj.description && <p className="minimal-desc">{proj.description}</p>}
             </div>
           ))}
@@ -129,10 +133,10 @@ export default function MinimalTemplate({ data, resumeData, isPreview = false })
         <section className="minimal-section">
           <h2 className="minimal-heading">Certifications</h2>
           {certifications.map((cert, idx) => (
-            <div key={cert.id || idx} className="minimal-block-head" style={{ marginBottom: '0.35rem' }}>
-              <span>
+            <div key={cert.id || idx} className="minimal-block-head" style={{ marginBottom: '2px' }}>
+              <span className="minimal-cert-title">
                 <strong>{cert.certification_name || 'Certification'}</strong>
-                {cert.issuing_organization && ` (${cert.issuing_organization})`}
+                {cert.issuing_organization && <span className="minimal-cert-issuer"> — {cert.issuing_organization}</span>}
               </span>
               <span className="minimal-date">{cert.issue_date || ''}</span>
             </div>
@@ -144,8 +148,8 @@ export default function MinimalTemplate({ data, resumeData, isPreview = false })
       {languages.length > 0 && (
         <section className="minimal-section">
           <h2 className="minimal-heading">Languages</h2>
-          <p className="minimal-text">
-            {languages.map((l) => (typeof l === 'object' ? `${l.language} (${l.proficiency || 'Proficient'})` : l)).join(', ')}
+          <p className="minimal-lang-line">
+            {languages.map((l) => (typeof l === 'object' ? `${l.language} — ${l.proficiency || 'Proficient'}` : l)).join('  •  ')}
           </p>
         </section>
       )}

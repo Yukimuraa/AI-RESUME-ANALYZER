@@ -33,7 +33,7 @@ class BuilderResumeController extends Controller
     {
         $validated = $request->validate([
             'title'    => 'nullable|string|max:255',
-            'template' => 'nullable|string|in:ats_classic,ats_modern,professional,minimal,executive,elegant,corporate,tech_developer,fresh_graduate,creative,academic,simple_professional',
+            'template' => 'nullable|string|in:ats_classic,ats_modern,professional,minimal,harvard,executive,elegant,corporate,tech_developer,fresh_graduate,creative,academic,simple_professional',
         ]);
 
         $user = $request->user();
@@ -95,7 +95,7 @@ class BuilderResumeController extends Controller
 
         $validated = $request->validate([
             'title'          => 'sometimes|required|string|max:255',
-            'template'       => 'sometimes|required|string|in:ats_classic,ats_modern,professional,minimal,executive,elegant,corporate,tech_developer,fresh_graduate,creative,academic,simple_professional',
+            'template'       => 'sometimes|required|string|in:ats_classic,ats_modern,professional,minimal,harvard,executive,elegant,corporate,tech_developer,fresh_graduate,creative,academic,simple_professional',
             'status'         => 'sometimes|required|in:draft,completed',
             'personal_info'  => 'nullable|array',
             'summary'        => 'nullable|string',

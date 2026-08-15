@@ -3,6 +3,7 @@ import ATSClassicTemplate from './ATSClassicTemplate'
 import ATSModernTemplate from './ATSModernTemplate'
 import ProfessionalTemplate from './ProfessionalTemplate'
 import MinimalTemplate from './MinimalTemplate'
+import HarvardTemplate from './HarvardTemplate'
 import ExecutiveTemplate from './ExecutiveTemplate'
 import ElegantTemplate from './ElegantTemplate'
 import CorporateTemplate from './CorporateTemplate'
@@ -19,8 +20,6 @@ export const TEMPLATES = [
     description: 'Traditional single-column layout strictly optimized for Applicant Tracking Systems with classic typography.',
     badge: 'ATS-Friendly',
     category: 'ats_friendly',
-    recommended: true,
-    popular: true,
   },
   {
     id: 'ats_modern',
@@ -28,8 +27,6 @@ export const TEMPLATES = [
     description: 'Modern clean single-column layout with sleek headings, stylish tag pills, and high ATS readability.',
     badge: 'ATS-Friendly',
     category: 'ats_friendly',
-    recommended: false,
-    popular: true,
   },
   {
     id: 'professional',
@@ -37,8 +34,6 @@ export const TEMPLATES = [
     description: 'Executive corporate appearance with crisp structural hierarchy, ideal for mid-level and senior roles.',
     badge: 'ATS-Friendly',
     category: 'professional',
-    recommended: false,
-    popular: false,
   },
   {
     id: 'minimal',
@@ -46,8 +41,13 @@ export const TEMPLATES = [
     description: 'Ultra-clean layout with generous whitespace, large readable headers, and distraction-free typography.',
     badge: 'ATS-Friendly',
     category: 'professional',
-    recommended: false,
-    popular: false,
+  },
+  {
+    id: 'harvard',
+    name: 'Harvard',
+    description: 'Traditional Harvard-style resume with a clean academic layout, strong typography, and ATS-friendly structure.',
+    badge: 'ATS-Friendly',
+    category: 'academic',
   },
   {
     id: 'executive',
@@ -55,8 +55,6 @@ export const TEMPLATES = [
     description: 'Premium corporate layout with dark header banner, leadership competencies, and executive summary emphasis.',
     badge: 'ATS-Friendly',
     category: 'professional',
-    recommended: false,
-    popular: false,
   },
   {
     id: 'elegant',
@@ -64,8 +62,6 @@ export const TEMPLATES = [
     description: 'Refined serif typography with subtle geometric divider accents for an elevated professional presentation.',
     badge: 'ATS-Friendly',
     category: 'professional',
-    recommended: false,
-    popular: false,
   },
   {
     id: 'corporate',
@@ -73,8 +69,6 @@ export const TEMPLATES = [
     description: 'Structured corporate style tailored for business, finance, management, and administrative positions.',
     badge: 'ATS-Friendly',
     category: 'professional',
-    recommended: false,
-    popular: false,
   },
   {
     id: 'tech_developer',
@@ -82,8 +76,6 @@ export const TEMPLATES = [
     description: 'Designed for software engineers and IT professionals with prioritized tech stacks and project highlights.',
     badge: 'ATS-Friendly',
     category: 'tech',
-    recommended: false,
-    popular: false,
   },
   {
     id: 'fresh_graduate',
@@ -91,8 +83,6 @@ export const TEMPLATES = [
     description: 'Tailored for students and entry-level job seekers with Education and Academic Projects prominently placed first.',
     badge: 'ATS-Friendly',
     category: 'graduate',
-    recommended: false,
-    popular: true,
   },
   {
     id: 'creative',
@@ -100,8 +90,6 @@ export const TEMPLATES = [
     description: 'Modern styling with subtle emerald accent headers and pill tags while remaining 100% ATS machine-readable.',
     badge: 'ATS-Friendly',
     category: 'creative',
-    recommended: false,
-    popular: false,
   },
   {
     id: 'academic',
@@ -109,8 +97,6 @@ export const TEMPLATES = [
     description: 'Formal CV structure prioritizing academic degrees, research publications, teaching appointments, and fellowships.',
     badge: 'ATS-Friendly',
     category: 'academic',
-    recommended: false,
-    popular: false,
   },
   {
     id: 'simple_professional',
@@ -118,8 +104,6 @@ export const TEMPLATES = [
     description: 'Direct, straightforward formatting designed for maximum scanning speed across any industry.',
     badge: 'ATS-Friendly',
     category: 'professional',
-    recommended: false,
-    popular: false,
   },
 ]
 
@@ -133,6 +117,8 @@ export default function TemplateRenderer({ template = 'ats_classic', data = {}, 
       return <ProfessionalTemplate data={d} resumeData={d} isPreview={isPreview} />
     case 'minimal':
       return <MinimalTemplate data={d} resumeData={d} isPreview={isPreview} />
+    case 'harvard':
+      return <HarvardTemplate data={d} resumeData={d} isPreview={isPreview} />
     case 'executive':
       return <ExecutiveTemplate data={d} resumeData={d} isPreview={isPreview} />
     case 'elegant':

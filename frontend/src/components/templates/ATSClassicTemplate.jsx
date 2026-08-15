@@ -11,7 +11,7 @@ export default function ATSClassicTemplate({ data, resumeData, isPreview = false
   const certifications = Array.isArray(d.certifications) ? d.certifications : []
   const languages = Array.isArray(d.languages) ? d.languages : []
 
-  const fullName = `${p.first_name || ''} ${p.last_name || ''}`.trim() || 'JOEMARIE DAMASING'
+  const fullName = `${p.first_name || ''} ${p.last_name || ''}`.trim() || 'Alex Morgan'
   const contactParts = [
     [p.address, p.city, p.country].filter(Boolean).join(', '),
     p.phone,

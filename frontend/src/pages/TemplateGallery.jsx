@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import TemplateRenderer, { TEMPLATES } from '../components/templates/TemplateRenderer'
-import { SAMPLE_PREVIEW_RESUME } from '../components/templates/sampleResumeData'
+import { TEMPLATE_SAMPLES, SAMPLE_PREVIEW_RESUME } from '../components/templates/sampleResumeData'
 import builderResumeService from '../services/builderResumeService'
 
 const FILTER_CATEGORIES = [
@@ -140,52 +140,55 @@ export default function TemplateGallery() {
         </div>
       ) : (
         <div className="templates-grid">
-          {filteredTemplates.map((tpl) => (
-            <div key={tpl.id} className="template-card">
-              {/* Card Header Labels */}
-              <div className="template-card-badges">
-                {tpl.recommended && <span className="tag-recommended">⭐ Recommended</span>}
-                {tpl.popular && !tpl.recommended && <span className="tag-popular">🔥 Popular</span>}
-                <span className="template-badge">{tpl.badge}</span>
-              </div>
+          {filteredTemplates.map((tpl) => {
+            const sampleData = TEMPLATE_SAMPLES[tpl.id] || SAMPLE_PREVIEW_RESUME
 
-              {/* Document Preview Viewport */}
-              <div
-                className="template-preview-wrapper"
-                onClick={() => handleOpenCreateModal(tpl)}
-                title={`Click to choose ${tpl.name}`}
-              >
-                <div className="template-preview-a4">
-                  <TemplateRenderer
-                    template={tpl.id}
-                    resumeData={SAMPLE_PREVIEW_RESUME}
-                    isPreview={true}
-                  />
-                </div>
-              </div>
-
-              {/* Card Footer Info & CTA */}
-              <div className="template-card-body">
-                <div className="template-card-header">
-                  <h3 className="template-card-name">{tpl.name}</h3>
-                </div>
-                <p className="template-card-desc">{tpl.description}</p>
-                <button
-                  className="btn btn-primary template-choose-btn"
+            return (
+              <div key={tpl.id} className="template-card">
+                {/* Miniature A4 Document Preview Card */}
+                <div
+                  className="template-preview-wrapper"
                   onClick={() => handleOpenCreateModal(tpl)}
-                  disabled={creatingId === tpl.id}
+                  title={`Click to choose ${tpl.name}`}
                 >
-                  {creatingId === tpl.id ? (
-                    <>
-                      <span className="btn-spinner" /> Creating…
-                    </>
-                  ) : (
-                    'Choose Template'
+                  {/* ATS-Friendly badge placed neatly in the top-right corner */}
+                  {tpl.badge && (
+                    <span className="template-badge-pill">{tpl.badge}</span>
                   )}
-                </button>
+
+                  <div className="template-preview-a4">
+                    <TemplateRenderer
+                      template={tpl.id}
+                      resumeData={sampleData}
+                      isPreview={true}
+                    />
+                  </div>
+                </div>
+
+                {/* Card Footer Info & CTA */}
+                <div className="template-card-body">
+                  <div className="template-card-header">
+                    <h3 className="template-card-name">{tpl.name}</h3>
+                  </div>
+                  <p className="template-card-desc">{tpl.description}</p>
+                  <button
+                    type="button"
+                    className="btn btn-primary template-choose-btn"
+                    onClick={() => handleOpenCreateModal(tpl)}
+                    disabled={creatingId === tpl.id}
+                  >
+                    {creatingId === tpl.id ? (
+                      <>
+                        <span className="btn-spinner" /> Creating…
+                      </>
+                    ) : (
+                      'Choose Template'
+                    )}
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
 
