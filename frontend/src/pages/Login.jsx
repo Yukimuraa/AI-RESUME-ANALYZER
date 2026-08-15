@@ -51,8 +51,10 @@ function Login() {
           mapped[k] = laravelErrors[k][0]
         })
         setErrors(mapped)
+      } else if (!err.response) {
+        setApiError('Cannot connect to server. Please ensure MySQL and the Laravel backend (port 8000) are running.')
       } else {
-        setApiError('Something went wrong. Please try again.')
+        setApiError(err.response?.data?.message || 'Something went wrong. Please try again.')
       }
     } finally {
       setLoading(false)

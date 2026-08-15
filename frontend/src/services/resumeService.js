@@ -90,6 +90,24 @@ const resumeService = {
   },
 
   /**
+   * Trigger AI Analysis for a resume.
+   * @param {number} id
+   */
+  async analyzeResume(id) {
+    const response = await api.post(`/resumes/${id}/analyze`)
+    return response.data
+  },
+
+  /**
+   * Get existing AI Analysis for a resume.
+   * @param {number} id
+   */
+  async getResumeAnalysis(id) {
+    const response = await api.get(`/resumes/${id}/analysis`)
+    return response.data
+  },
+
+  /**
    * Format file size from bytes to human-readable string.
    * @param {number} bytes
    */

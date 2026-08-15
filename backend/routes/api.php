@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ResumeController;
+use App\Http\Controllers\ResumeAnalysisController;
+use App\Http\Controllers\BuilderResumeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -39,7 +41,7 @@ Route::get('/ai-health', function () {
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login',    [AuthController::class, 'login'])->name('login');
 
-// ── Stage 2 + 3: Protected routes ────────────────────────────────────────
+// ── Protected routes ─────────────────────────────────────────────────────
 
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -48,10 +50,22 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout',   [AuthController::class, 'logout']);
     Route::get('/auth-test', [AuthController::class, 'authTest']);
 
-    // Stage 3 — Resumes
+    // Stage 3 — Resumes (Uploaded documents)
     Route::get('/resumes',               [ResumeController::class, 'index']);
     Route::post('/resumes',              [ResumeController::class, 'upload']);
     Route::get('/resumes/{id}',          [ResumeController::class, 'show']);
     Route::get('/resumes/{id}/download', [ResumeController::class, 'download']);
     Route::delete('/resumes/{id}',       [ResumeController::class, 'destroy']);
+
+    // Stage 4 — AI Resume Analysis
+    Route::post('/resumes/{resume}/analyze',  [ResumeAnalysisController::class, 'analyze']);
+    Route::get('/resumes/{resume}/analysis', [ResumeAnalysisController::class, 'show']);
+
+    // ATS Resume Builder & Templates
+    Route::get('/builder-resumes',                 [BuilderResumeController::class, 'index']);
+    Route::post('/builder-resumes',                [BuilderResumeController::class, 'store']);
+    Route::get('/builder-resumes/{id}',            [BuilderResumeController::class, 'show']);
+    Route::put('/builder-resumes/{id}',            [BuilderResumeController::class, 'update']);
+    Route::post('/builder-resumes/{id}/duplicate', [BuilderResumeController::class, 'duplicate']);
+    Route::delete('/builder-resumes/{id}',         [BuilderResumeController::class, 'destroy']);
 });

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import resumeService from '../services/resumeService'
 
 // ── Helpers ────────────────────────────────────────────────────
@@ -11,8 +11,10 @@ const ALLOWED_EXTS   = ['.pdf', '.docx']
 
 function StatusBadge({ status }) {
   const map = {
+    analyzed:   { cls: 'badge-success', label: 'Analyzed' },
     processed:  { cls: 'badge-success', label: 'Processed' },
-    processing: { cls: 'badge-info',    label: 'Processing' },
+    analyzing:  { cls: 'badge-warning', label: 'Analyzing…' },
+    processing: { cls: 'badge-info',    label: 'Processing…' },
     uploaded:   { cls: 'badge-info',    label: 'Uploaded' },
     failed:     { cls: 'badge-error',   label: 'Failed' },
   }
@@ -61,26 +63,29 @@ function DeleteModal({ resume, onConfirm, onCancel, deleting }) {
 // ── Main Page ───────────────────────────────────────────────────
 
 function Resumes() {
+  const navigate = useNavigate()
+
   // Resume list
-  const [resumes, setResumes]     = useState([])
+  const [resumes, setResumes]         = useState([])
   const [listLoading, setListLoading] = useState(true)
-  const [listError, setListError] = useState('')
+  const [listError, setListError]     = useState('')
 
   // Upload state
-  const [dragOver, setDragOver]       = useState(false)
-  const [selectedFile, setSelectedFile] = useState(null)
-  const [fileError, setFileError]     = useState('')
-  const [uploadStatus, setUploadStatus] = useState('idle') // idle | uploading | processing | done | failed
+  const [dragOver, setDragOver]             = useState(false)
+  const [selectedFile, setSelectedFile]     = useState(null)
+  const [fileError, setFileError]           = useState('')
+  const [uploadStatus, setUploadStatus]     = useState('idle') // idle | uploading | processing | done | failed
   const [uploadProgress, setUploadProgress] = useState(0)
-  const [uploadMsg, setUploadMsg]     = useState('')
+  const [uploadMsg, setUploadMsg]           = useState('')
   const fileInputRef = useRef(null)
 
   // Delete modal
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleting, setDeleting]         = useState(false)
 
-  // Download state
+  // Download & Analyze state
   const [downloadingId, setDownloadingId] = useState(null)
+  const [analyzingId, setAnalyzingId]     = useState(null)
 
   // Fetch resumes on mount
   const fetchResumes = useCallback(async () => {
@@ -106,6 +111,22 @@ function Resumes() {
   }, [])
 
   useEffect(() => { fetchResumes() }, [fetchResumes])
+
+  // ── Analyze action ───────────────────────────────────────────
+
+  const handleAnalyze = async (resumeId) => {
+    setAnalyzingId(resumeId)
+    try {
+      await resumeService.analyzeResume(resumeId)
+      navigate(`/resumes/${resumeId}/analysis`)
+    } catch (err) {
+      const msg = err.response?.data?.message || err.message || 'AI analysis failed. Please try again.'
+      alert(`Analysis Error: ${msg}`)
+      await fetchResumes()
+    } finally {
+      setAnalyzingId(null)
+    }
+  }
 
   // ── File validation ──────────────────────────────────────────
 
@@ -368,7 +389,7 @@ function Resumes() {
                   <Link
                     to={`/resumes/${resume.id}`}
                     className="btn btn-ghost btn-sm"
-                    title="View details"
+                    title="View extracted text"
                   >
                     👁️ View
                   </Link>
@@ -382,6 +403,32 @@ function Resumes() {
                       ? <><span className="btn-spinner" /> …</>
                       : '⬇️ Download'}
                   </button>
+
+                  {resume.status === 'analyzed' ? (
+                    <Link
+                      to={`/resumes/${resume.id}/analysis`}
+                      className="btn btn-primary btn-sm"
+                      title="View AI Analysis"
+                      id={`view-analysis-btn-${resume.id}`}
+                    >
+                      ✨ View Analysis
+                    </Link>
+                  ) : (
+                    <button
+                      className="btn btn-primary btn-sm"
+                      onClick={() => handleAnalyze(resume.id)}
+                      disabled={analyzingId === resume.id || resume.status === 'analyzing'}
+                      title="Analyze with Gemini AI"
+                      id={`analyze-btn-${resume.id}`}
+                    >
+                      {analyzingId === resume.id || resume.status === 'analyzing' ? (
+                        <><span className="btn-spinner" /> Analyzing…</>
+                      ) : (
+                        '✨ Analyze'
+                      )}
+                    </button>
+                  )}
+
                   <button
                     className="btn btn-danger btn-sm"
                     onClick={() => setDeleteTarget(resume)}

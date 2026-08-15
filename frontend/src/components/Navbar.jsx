@@ -29,8 +29,9 @@ function Navbar() {
           {isAuthenticated ? (
             <>
               <span className="navbar-greeting">Hi, {user?.name?.split(' ')[0]}</span>
-              <Link to="/dashboard"  className="nav-link">Dashboard</Link>
-              <Link to="/resumes"    className="nav-link">My Resumes</Link>
+              <Link to="/dashboard"       className="nav-link">Dashboard</Link>
+              <Link to="/resume-builder"  className="nav-link">Resume Builder</Link>
+              <Link to="/resumes"         className="nav-link">Uploaded Resumes</Link>
               <button
                 className="nav-btn nav-btn-outline"
                 onClick={handleLogout}

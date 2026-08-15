@@ -67,8 +67,10 @@ function Register() {
           // Surface duplicate email prominently
           setApiError(laravelErrors.email[0])
         }
+      } else if (!err.response) {
+        setApiError('Cannot connect to server. Please ensure MySQL and the Laravel backend (port 8000) are running.')
       } else {
-        setApiError('Registration failed. Please try again.')
+        setApiError(err.response?.data?.message || 'Registration failed. Please try again.')
       }
     } finally {
       setLoading(false)

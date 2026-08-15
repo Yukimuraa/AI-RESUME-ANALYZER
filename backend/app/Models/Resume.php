@@ -48,6 +48,14 @@ class Resume extends Model
     }
 
     /**
+     * A resume has one AI analysis result.
+     */
+    public function analysis()
+    {
+        return $this->hasOne(ResumeAnalysis::class);
+    }
+
+    /**
      * Helper: does this resume belong to the given user?
      */
     public function ownedBy(int $userId): bool

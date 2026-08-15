@@ -102,8 +102,29 @@ function Dashboard() {
           )}
         </div>
 
+        {/* Quick Access Cards */}
+        <div className="dashboard-section" style={{ marginTop: '1.5rem' }}>
+          <p className="section-label">QUICK ACTIONS</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginTop: '0.5rem' }}>
+            <Link to="/resume-builder" className="dashboard-feature-card">
+              <span className="feature-icon">✨</span>
+              <div>
+                <strong>ATS Resume Builder</strong>
+                <p>Create resumes with ATS-friendly templates &amp; live preview</p>
+              </div>
+            </Link>
+            <Link to="/resumes" className="dashboard-feature-card">
+              <span className="feature-icon">📂</span>
+              <div>
+                <strong>Uploaded Resumes</strong>
+                <p>Upload, manage, and extract text from your PDF resumes</p>
+              </div>
+            </Link>
+          </div>
+        </div>
+
         {/* Actions */}
-        <div className="dashboard-actions">
+        <div className="dashboard-actions" style={{ marginTop: '2rem' }}>
           <button
             className="btn btn-danger"
             onClick={handleLogout}
@@ -114,10 +135,6 @@ function Dashboard() {
           </button>
           <Link to="/" className="btn btn-ghost">← Back to Home</Link>
         </div>
-
-        <p className="dashboard-note">
-          Stage 3 will add Resume Upload &amp; AI Analysis features.
-        </p>
       </div>
     </div>
   )

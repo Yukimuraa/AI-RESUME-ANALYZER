@@ -20,11 +20,19 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     /**
-     * Get all resumes belonging to this user.
+     * Get all uploaded resumes belonging to this user.
      */
     public function resumes(): HasMany
     {
         return $this->hasMany(Resume::class);
+    }
+
+    /**
+     * Get all built ATS resumes belonging to this user.
+     */
+    public function builderResumes(): HasMany
+    {
+        return $this->hasMany(BuilderResume::class);
     }
 
     /**
